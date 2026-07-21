@@ -1,0 +1,410 @@
+\documentclass[12pt,a4paper]{report}
+
+% =============== PACKAGES ===============
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{tocloft}
+\usepackage{titlesec}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+
+% =============== CONFIGURATION DE PAGE ===============
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=2.5cm,
+    headheight=15pt
+}
+
+% =============== INTERLIGNES ===============
+\onehalfspacing
+
+% =============== EN-TÊTES ET PIEDS DE PAGE ===============
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% =============== STYLE DES CHAPITRES ===============
+\titleformat{\chapter}[display]
+{\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{20pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{0pt}{40pt}
+
+% =============== HYPERLINKS ===============
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,
+    urlcolor=blue,
+    citecolor=blue,
+    pdftitle={Rapport de Projet},
+    pdfauthor={Auteur},
+    bookmarks=true,
+}
+
+% =============== DÉBUT DU DOCUMENT ===============
+\begin{document}
+
+% =============== PAGE DE GARDE ===============
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    {\LARGE\bfseries École Marocaine des Sciences de l'Ingénieur\\}
+    \vspace{0.5cm}
+    {\large Département d'Informatique\\}
+    
+    \vspace{2cm}
+    
+    {\Huge\bfseries Application web de gestion de prise de rendez-vous d'une clinique et chatbot IA pour l'aide à l'orientation des patients\\}
+    
+    \vspace{2cm}
+    
+    {\Large Rapport du projet de fin d'année\\}
+    
+    \vspace{2cm}
+    
+    {\large
+    \textbf{Réalisé par:}\\
+    Prénom NOM\\
+    Prénom NOM\\
+    
+    \vspace{1cm}
+    
+    \textbf{Encadré par:}\\
+    Pr. Prénom NOM\\
+    
+    \vspace{1cm}
+    
+    \textbf{Année universitaire:} 2025-2026\\
+    }
+    
+    \vfill
+\end{titlepage}
+
+% =============== REMERCIEMENTS ===============
+\chapter*{Remerciements}
+\addcontentsline{toc}{chapter}{Remerciements}
+
+Nous tenons à exprimer nos plus sincères remerciements à toutes les personnes qui ont contribué, de près ou de loin, à la réalisation de ce projet.
+
+Tout d'abord, nous exprimons notre gratitude envers notre encadrant pour ses précieux conseils, sa disponibilité et son orientation tout au long de ce travail. 
+
+Nous tenons également à remercier les membres du jury d'avoir accepté d'évaluer notre travail. Nos remerciements s'étendent à l'ensemble du corps professoral pour la qualité de l'enseignement reçu.
+
+Enfin, une pensée particulière pour nos camarades de promotion, ainsi que pour nos familles, qui nous ont soutenus et encouragés moralement et matériellement tout au long de nos études.
+
+% =============== RÉSUMÉ ===============
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+
+\textbf{Contexte :} L'accès rapide aux soins de santé est une problématique majeure. La digitalisation des cliniques permet de faciliter la prise de rendez-vous, mais l'orientation médicale initiale reste un défi pour de nombreux patients.
+
+\textbf{Méthodologie :} Ce projet propose la création d'une application web intégrant une plateforme de gestion des rendez-vous et un chatbot intelligent. L'application repose sur une architecture MVC avec React en frontend et Laravel en backend. Le chatbot exploite le NLP et le modèle d'apprentissage profond DistilBERT pour analyser les symptômes saisis par le patient et l'orienter vers la spécialité médicale adéquate.
+
+\textbf{Résultats principaux :} Le système permet une gestion fluide pour les patients, les médecins et les administrateurs. Le modèle d'intelligence artificielle mis en place atteint une précision (accuracy) de 93 \% pour la classification des symptômes.
+
+\textbf{Mots-clés :} Prise de rendez-vous, Santé numérique, Intelligence artificielle, NLP, DistilBERT, React, Laravel.
+
+% =============== ABSTRACT ===============
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+\textbf{Context:} Timely access to healthcare is a major issue. While the digitalization of clinics facilitates appointment scheduling, initial medical orientation remains a challenge for many patients.
+
+\textbf{Methodology:} This project proposes the creation of a web application integrating an appointment management platform and an intelligent chatbot. The application is built on an MVC architecture using React for the frontend and Laravel for the backend. The chatbot uses NLP and the DistilBERT deep learning model to analyze patients' symptoms and guide them to the appropriate medical specialty.
+
+\textbf{Main results:} The system provides smooth management for patients, doctors, and administrators. The implemented artificial intelligence model achieves an accuracy of 93\% in symptom classification.
+
+\textbf{Keywords:} Appointment scheduling, Digital health, Artificial intelligence, NLP, DistilBERT, React, Laravel.
+
+% =============== TABLE DES MATIÈRES ===============
+\tableofcontents
+\newpage
+
+% =============== LISTE DES FIGURES ===============
+\listoffigures
+\addcontentsline{toc}{chapter}{Liste des figures}
+\newpage
+
+% =============== LISTE DES TABLEAUX ===============
+\listoftables
+\addcontentsline{toc}{chapter}{Liste des tableaux}
+\newpage
+
+% =============== LISTE DES ABRÉVIATIONS ===============
+\chapter*{Liste des Abréviations}
+\addcontentsline{toc}{chapter}{Liste des Abréviations}
+
+\begin{tabular}{ll}
+API & Application Programming Interface \\
+BDD & Base de Données \\
+CSS & Cascading Style Sheets \\
+CRUD & Create, Read, Update, Delete \\
+HTML & HyperText Markup Language \\
+IA & Intelligence Artificielle \\
+JSON & JavaScript Object Notation \\
+MVC & Modèle-Vue-Contrôleur \\
+NLP & Natural Language Processing (Traitement du Langage Naturel) \\
+REST & Representational State Transfer \\
+SQL & Structured Query Language \\
+UML & Unified Modeling Language \\
+\end{tabular}
+\newpage
+
+% =============== INTRODUCTION ===============
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+
+\section*{Contexte général}
+Le domaine de la santé connaît depuis plusieurs années une transformation digitale profonde. L'informatisation des processus médicaux et la télémédecine sont devenues incontournables pour améliorer la qualité des services offerts aux patients.
+
+\section*{Problématique}
+Malgré ces avancées, les systèmes de santé actuels souffrent de certaines lacunes. L'un des problèmes majeurs réside dans la difficulté pour un patient d'identifier le bon spécialiste en fonction de ses symptômes, ce qui entraîne souvent des erreurs d'orientation et des retards dans la prise en charge.
+
+\section*{Objectifs du projet}
+Ce projet a pour ambition de pallier ces manquements en visant les objectifs suivants :
+\begin{itemize}
+    \item Faciliter et automatiser la prise de rendez-vous médicaux en ligne.
+    \item Intégrer un chatbot intelligent basé sur le NLP pour orienter les patients.
+    \item Fournir aux médecins un outil de gestion de leur emploi du temps et des dossiers patients.
+    \item Offrir une interface d'administration globale pour la clinique.
+\end{itemize}
+
+\section*{Méthodologie adoptée}
+Pour mener à bien ce travail, nous avons opté pour une méthodologie de développement Agile, permettant des itérations régulières. Techniquement, le projet s'appuie sur des technologies robustes telles que React, Laravel, Flask, et l'utilisation du modèle DistilBERT pour l'intelligence artificielle.
+
+\section*{Organisation du rapport}
+Ce document s'articule autour de quatre chapitres :
+\begin{itemize}
+    \item Le \textbf{Chapitre 1} pose les fondements théoriques de notre étude (IA, NLP, UML, MVC).
+    \item Le \textbf{Chapitre 2} détaille le contexte du projet, l'analyse des besoins et l'étude de l'existant.
+    \item Le \textbf{Chapitre 3} se penche sur la conception fonctionnelle, la modélisation UML et la préparation des données de l'IA.
+    \item Le \textbf{Chapitre 4} présente la réalisation technique, l'architecture, les résultats et les interfaces de l'application.
+\end{itemize}
+
+% =============== CHAPITRE 1 ===============
+\chapter{Généralités}
+
+\section{Introduction}
+Ce chapitre présente les fondements théoriques du projet, englobant les concepts liés à l'intelligence artificielle et au génie logiciel.
+
+\section{Intelligence Artificielle et Machine Learning}
+L'intelligence artificielle vise à créer des systèmes capables de simuler l'intelligence humaine. Le Machine Learning (apprentissage automatique) en est une sous-branche essentielle, permettant aux machines d'apprendre à partir de données sans être explicitement programmées pour une tâche précise.
+
+\section{Deep Learning et Perceptron}
+L'apprentissage profond (Deep Learning) repose sur des réseaux de neurones artificiels. Le concept fondateur est le perceptron, inventé par Frank Rosenblatt, qui modélise mathématiquement un neurone biologique pour classer des données.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\rule{0pt}{1.5in} \rule{0.6\linewidth}{0pt}} % Placeholder
+    \caption{Architecture du perceptron}
+    \label{fig:perceptron}
+\end{figure}
+
+\section{Traitement du Langage Naturel (NLP)}
+Le Natural Language Processing a considérablement évolué. Il permet aux machines de comprendre, interpréter et générer le langage humain. Ses applications couvrent la traduction, l'analyse de sentiment et les chatbots. Le prétraitement des données textuelles (tokenisation, lemmatisation) est une étape critique de ce domaine.
+
+\section{Modélisation UML}
+L'UML (Unified Modeling Language) est un langage graphique standardisé permettant de visualiser et spécifier la conception d'un système logiciel. Nous nous appuyons sur cette méthodologie pour concevoir l'architecture de notre application clinique.
+
+\section{Le patron de conception MVC}
+Le modèle MVC (Model-View-Controller) sépare la logique métier, l'interface utilisateur et le contrôle des actions. Cette approche garantit un code modulaire, maintenable et évolutif.
+
+% =============== CHAPITRE 2 ===============
+\chapter{Contexte du projet}
+
+\section{Introduction}
+L'analyse de l'environnement du projet est nécessaire pour définir le périmètre fonctionnel.
+
+\section{Contexte général du domaine}
+La modernisation des cliniques requiert des systèmes d'information intégrés capables de fluidifier le parcours de soins, de la prise de rendez-vous jusqu'à la consultation.
+
+\section{Analyse des besoins}
+\subsection{Besoins des patients}
+\begin{itemize}
+    \item Décrire des symptômes via un chatbot pour être orienté vers le bon spécialiste.
+    \item Prendre, modifier ou annuler un rendez-vous médical en ligne.
+    \item Recevoir des rappels automatiques.
+\end{itemize}
+
+\subsection{Besoins des médecins}
+\begin{itemize}
+    \item Visualiser l'emploi du temps journalier et hebdomadaire.
+    \item Accéder à l'historique des consultations des patients.
+    \item Saisir des comptes rendus médicaux.
+\end{itemize}
+
+\subsection{Besoins des administrateurs}
+\begin{itemize}
+    \item Gérer le personnel médical et administratif.
+    \item Superviser les rendez-vous de l'ensemble de la clinique.
+\end{itemize}
+
+\section{Étude de l'existant}
+Nous avons analysé les plateformes actuelles pour identifier leurs forces et limites.
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des plateformes existantes}
+\begin{tabular}{|p{3cm}|p{5cm}|p{5cm}|}
+\hline
+\textbf{Plateforme} & \textbf{Points forts} & \textbf{Limites} \\
+\hline
+RDV CHU Casa & Interface simple & Pas d'assistance par IA \\
+\hline
+DabaDoc & Visibilité importante, ergonomique & Absence de diagnostic préliminaire \\
+\hline
+\end{tabular}
+\label{tab:comparaison}
+\end{table}
+
+\section{Objectifs spécifiques du projet}
+L'objectif est de combiner la simplicité des plateformes existantes avec une surcouche d'intelligence artificielle apportant une véritable valeur ajoutée dans l'orientation médicale.
+
+% =============== CHAPITRE 3 ===============
+\chapter{Conception fonctionnelle}
+
+\section{Introduction}
+La modélisation du système est décrite dans ce chapitre à travers l'approche UML et la préparation du modèle de Deep Learning.
+
+\section{Modélisation UML complète}
+
+\subsection{Diagramme de cas d'utilisation}
+Ce diagramme illustre les interactions majeures entre les acteurs (Patient, Médecin, Admin) et l'application.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\rule{0pt}{2in} \rule{0.8\linewidth}{0pt}} % Placeholder
+    \caption{Diagramme de cas d'utilisation}
+    \label{fig:usecase}
+\end{figure}
+
+\subsection{Diagramme de classes}
+Il décrit la structure statique du système, notamment les classes Patient, Medecin, RendezVous, Consultation, etc.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\rule{0pt}{2in} \rule{0.8\linewidth}{0pt}} % Placeholder
+    \caption{Diagramme de classes}
+    \label{fig:classdiagram}
+\end{figure}
+
+\subsection{Diagrammes de séquence}
+Ces diagrammes illustrent les processus temporels clés, comme la prise de rendez-vous ou l'interaction avec le chatbot.
+
+\subsection{Diagramme de relations d'entités (ERD)}
+Ce schéma présente la structure de la base de données relationnelle soutenant l'application.
+
+\section{Analyse des données pour l'IA}
+\subsection{Le dataset}
+Pour entraîner notre modèle NLP, nous avons constitué un corpus de données décrivant diverses requêtes de patients. La distribution a été équilibrée entre les différentes spécialités médicales.
+
+\section{Choix du modèle d'apprentissage}
+Le modèle \textbf{DistilBERT} a été choisi pour sa légèreté par rapport à BERT, tout en conservant d'excellentes performances pour la classification de textes (Natural Language Understanding).
+
+% =============== CHAPITRE 4 ===============
+\chapter{Réalisation technique}
+
+\section{Introduction}
+Ce chapitre expose l'implémentation du système, les choix technologiques et les résultats obtenus.
+
+\section{Technologies utilisées et justification}
+\begin{itemize}
+    \item \textbf{React :} Choisi pour développer une interface utilisateur dynamique, réactive et orientée composants.
+    \item \textbf{Laravel :} Framework backend PHP offrant robustesse, sécurité et facilitant la création de l'API REST.
+    \item \textbf{Flask :} Micro-framework Python dédié à l'exposition de notre modèle d'IA via une API légère.
+    \item \textbf{MySQL :} Système de gestion de base de données relationnelle éprouvé pour le stockage des données cliniques.
+\end{itemize}
+
+\section{Architecture globale du système}
+L'architecture repose sur le schéma MVC étendu : le frontend communique avec l'API Laravel, qui elle-même s'interface avec la base MySQL et délègue les requêtes NLP au microservice Flask.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\rule{0pt}{2in} \rule{0.8\linewidth}{0pt}} % Placeholder
+    \caption{Architecture globale du système (Schéma MVC interactif)}
+    \label{fig:architecture}
+\end{figure}
+
+\section{Résultats de classification}
+Le modèle DistilBERT a été entraîné avec succès. Les métriques démontrent une grande fiabilité de prédiction pour l'orientation des patients.
+
+\begin{table}[H]
+\centering
+\caption{Métriques de performance du modèle d'IA}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Métrique} & \textbf{Valeur} \\
+\hline
+Accuracy (Précision globale) & 93\% \\
+F1-score macro & 0.93 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Interfaces de l'application}
+\subsection{Interface Patient et Chatbot}
+\begin{figure}[H]
+    \centering
+    \fbox{\rule{0pt}{2in} \rule{0.8\linewidth}{0pt}} % Placeholder
+    \caption{Espace patient avec l'assistant chatbot}
+\end{figure}
+
+\subsection{Interface Médecin et Admin}
+\begin{figure}[H]
+    \centering
+    \fbox{\rule{0pt}{2in} \rule{0.8\linewidth}{0pt}} % Placeholder
+    \caption{Tableau de bord de gestion (Médecin / Administrateur)}
+\end{figure}
+
+\section{Tests et validation}
+Des tests approfondis ont été menés pour valider l'intégrité de l'API REST, assurer la sécurité des données médicales (authentification JWT) et vérifier la performance globale du système.
+
+% =============== CONCLUSION GÉNÉRALE ===============
+\chapter{Conclusion et perspectives}
+
+\section{Bilan du projet}
+Ce projet a permis la conception d'une plateforme unifiée alliant la gestion clinique à l'intelligence artificielle. Les objectifs fixés ont été atteints : le processus de prise de rendez-vous est fluidifié et le chatbot NLP offre une aide pertinente et précise à l'orientation du patient.
+
+\section{Limites identifiées}
+Néanmoins, le modèle linguistique nécessite d'être confronté à un volume plus important de données réelles pour parfaire sa compréhension de requêtes très atypiques ou complexes.
+
+\section{Perspectives d'évolution}
+\begin{itemize}
+    \item \textbf{Support multilingue :} Adapter le chatbot pour traiter les requêtes en français, arabe dialectal (Darija) et anglais.
+    \item \textbf{Prédictions plus fines :} Enrichir l'IA pour qu'elle puisse proposer des degrés d'urgence.
+    \item \textbf{Intégrations futures :} Connexion avec les systèmes d'information hospitaliers (SIH) existants pour un partage sécurisé du dossier médical partagé.
+\end{itemize}
+
+% =============== BIBLIOGRAPHIE ===============
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Bibliographie}
+
+\bibitem{russell2016} Russell, S., \& Norvig, P. (2016). \textit{Artificial Intelligence: A Modern Approach}. Pearson.
+
+\bibitem{goodfellow2016} Goodfellow, I., Bengio, Y., \& Courville, A. (2016). \textit{Deep Learning}. MIT Press.
+
+\bibitem{jurafsky2019} Jurafsky, D., \& Martin, J. H. (2019). \textit{Speech and Language Processing}. Pearson.
+
+\end{thebibliography}
+
+\end{document}
